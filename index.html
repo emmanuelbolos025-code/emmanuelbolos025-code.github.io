@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <script>
+    (() => {
+      try {
+        if (location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('eb-intro-v1')) return;
+        document.documentElement.classList.add('intro-pending');
+        window.setTimeout(() => document.documentElement.classList.remove('intro-pending'), 4800);
+      } catch { /* The portfolio remains visible when storage is unavailable. */ }
+    })();
+  </script>
+  <title>Emmanuel Bolos — Video Editor & Graphic Designer</title>
+  <meta name="description" content="Selected video editing, motion graphics, design, and photography by Emmanuel Bolos. Creative storytelling from Cotabato City, Philippines.">
+  <meta property="og:title" content="Emmanuel Bolos — Creative Portfolio">
+  <meta property="og:description" content="Stories with purpose. Visuals that stay. Explore video, design, and photography by Emmanuel Bolos.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%23D7FFE0'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css?v=20261125-manager">
+  <link rel="stylesheet" href="./manage.css?v=20261125-manager">
+  <link rel="stylesheet" href="./motion.css?v=20261126-visible">
+  <script defer src="./motion.js?v=20261126-visible"></script>
+  <script defer src="https://emmanuel-bolos-creative-portfolio.thoughtfulthrush8.chatgpt.site/hls.min.js?v=20261120-expanded"></script>
+  <script defer src="./app.js?v=20261125-manager"></script>
+</head>
+<body>
+  <div class="ambient-stage" aria-hidden="true"><div class="ambient-light ambient-light-one"></div><div class="ambient-light ambient-light-two"></div><div class="ambient-grid"></div><svg class="ambient-lines" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none"><path class="ambient-line" d="M-150 740C270 50 710 40 1750 350"/><path class="ambient-line ambient-line-secondary" d="M-150 800C360 90 770 100 1750 410"/><path class="ambient-trace" pathLength="100" d="M-150 740C270 50 710 40 1750 350"/></svg><div class="ambient-orbit ambient-orbit-one"></div><div class="ambient-orbit ambient-orbit-two"></div></div>
+  <dialog id="portfolio-intro" aria-labelledby="intro-name" aria-describedby="intro-description">
+    <div class="intro-atmosphere" aria-hidden="true"></div>
+    <div class="intro-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="intro-top"><span><b>EB</b> / Creative portfolio</span><span class="intro-top-note">An independent perspective</span></div>
+    <div class="intro-center">
+      <svg class="intro-monogram" viewBox="0 0 180 110" fill="none" aria-hidden="true"><path pathLength="1" d="M77 15H18V95H77M18 55H65"/><path pathLength="1" d="M103 95V15H136C168 15 168 55 136 55H103M136 55C173 55 173 95 136 95H103"/></svg>
+      <p class="intro-overline">The art of making it matter</p>
+      <h2 id="intro-name"><span class="intro-name-line"><span>Emmanuel</span></span><span class="intro-name-line intro-name-last"><span>Bolos<span class="intro-name-dot">.</span></span></span></h2>
+      <p id="intro-description" class="intro-disciplines"><span>Video editor</span><i aria-hidden="true">/</i><span>Graphic designer</span><i aria-hidden="true">/</i><span>AI creator</span></p>
+    </div>
+    <div class="intro-bottom"><div class="intro-bottom-row"><p>Stories with purpose.<br><span>Visuals that stay.</span></p><button id="intro-skip" type="button">Skip intro <span aria-hidden="true">↗</span></button></div><div class="intro-timeline" aria-hidden="true"><div class="intro-ticks"></div><div class="intro-track"><i></i><i></i><i></i><i></i><i></i></div><span class="intro-playhead"></span></div></div>
+  </dialog>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" aria-label="Profile and site navigation">
+    <a class="identity" href="#work" aria-label="Emmanuel Bolos, back to selected work">
+      <span class="profile-portrait"><img class="profile-photo" src="https://emmanuel-bolos-creative-portfolio.thoughtfulthrush8.chatgpt.site/assets/profile-cutout.webp" alt="Emmanuel Bolos" width="1130" height="1392"></span>
+      <div class="identity-text"><span class="name">Emmanuel<br class="desktop-break"> Bolos<span class="name-dot">.</span></span><span class="role">Video editor · Graphic designer<br>AI video creator</span></div>
+    </a>
+    <p class="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M20 10c0 6-8 11-8 11S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Cotabato City, Philippines</p>
+    <div class="socials">
+      <a href="https://www.facebook.com/ebzinvestigates/" target="_blank" rel="noopener noreferrer" aria-label="EBZ on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M14 21v-8h3l.5-4H14V7c0-1.2.4-2 2-2h2V1.4A26 26 0 0 0 15 1c-3 0-5 1.8-5 5v3H7v4h3v8Z"/></svg></a>
+      <a href="https://www.tiktok.com/@ebzinvestigates?lang=en" target="_blank" rel="noopener noreferrer" aria-label="EBZ on TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 3v12.5a4.5 4.5 0 1 1-4-4.47M14 3c0 4 3 6 6 6"/></svg></a>
+      <a href="mailto:emmanuelbolos025@gmail.com" aria-label="Email Emmanuel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg></a>
+      <a href="https://www.youtube.com/@ebzinvestigates" target="_blank" rel="noopener noreferrer" aria-label="Emmanuel on YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="m10 9 5 3-5 3V9Z" fill="currentColor" stroke="none"/></svg></a>
+      <button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3 9 9 0 1 0 20.7 13.2Z"/></svg></button>
+    </div>
+    <nav class="site-nav" aria-label="Main navigation">
+      <a href="#work" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3Z"/><path d="M3 11h18"/></svg>Selected work<span>01</span></a>
+      <a href="#services"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/></svg>What I do<span>02</span></a>
+      <a href="#about"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></svg>About me<span>03</span></a>
+      <a href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H3l2-5a8.5 8.5 0 1 1 16-3.5Z"/></svg>Let’s talk<span>04</span></a>
+    </nav>
+    <div class="sidebar-bottom"><a class="sidebar-cta" href="mailto:emmanuelbolos025@gmail.com">Start a project <span aria-hidden="true">↗</span></a><p>Made to tell a story.<br><span>© <span id="copyright-year">2026</span> Emmanuel Bolos</span></p></div>
+  </aside>
+  <main id="main">
+    <section id="work" class="work-section" aria-labelledby="work-heading">
+      <header class="hero">
+        <div class="eyebrow-row"><p class="eyebrow"><span class="tiny-dot"></span> Independent creative</p><p class="edition">Portfolio / 2023–2026</p></div>
+        <h1 id="work-heading">Stories with purpose.<br><span>Visuals that stay.</span></h1>
+        <div class="hero-bottom"><p>I’m Emmanuel. I turn footage, ideas, and design into<br class="wide-break"> stories people can see, feel, and remember.</p><a class="text-link" href="#contact">Let’s create something <span aria-hidden="true">↗</span></a></div>
+      </header>
+      <div class="work-toolbar"><div><p class="eyebrow">The portfolio</p><h2>Explore the work<span class="heading-dot">.</span></h2></div><p class="explore-note"><span aria-hidden="true">↙</span> Open a project to take a closer look</p></div>
+      <form id="project-search-form" class="project-search" role="search" aria-label="Search portfolio">
+        <label for="project-search">Find a project</label>
+        <div class="project-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="project-search" name="q" type="search" placeholder="Search titles, topics, or disciplines" autocomplete="off" aria-controls="project-grid" aria-describedby="project-count"><button id="clear-search" type="button" aria-label="Clear project search" hidden>Clear</button></div>
+      </form>
+      <div class="filters" role="group" aria-label="Filter projects by discipline"></div>
+      <p id="project-count" class="project-count" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="project-grid" class="project-grid"></div>
+      <div id="empty-state" class="empty-state" hidden><span class="empty-mark" aria-hidden="true">✦</span><p class="eyebrow">Explore the portfolio</p><h3>No matching projects yet.</h3><p>Try another search or browse all the work.</p><div class="empty-actions"><button id="reset-projects" class="button" type="button">Clear search and filters</button><a class="button secondary" href="mailto:emmanuelbolos025@gmail.com">Talk about a project <span aria-hidden="true">↗</span></a></div></div>
+      <div class="more-wrap"><button id="show-more" class="button secondary" type="button">Load more projects <span aria-hidden="true">↓</span></button></div>
+    </section>
+    <section id="services" class="section services-section" aria-labelledby="services-heading">
+      <div class="section-heading"><div><p class="eyebrow">02 / What I do</p><h2 id="services-heading">From the first idea<br>to the final frame.</h2></div><p>One creative perspective.<br>A range of ways to bring it to life.</p></div>
+      <div class="services-grid">
+        <article class="service"><span class="service-number">01</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4" y="9" width="40" height="30" rx="7"/><path d="m20 17 12 7-12 7V17Z"/></svg><h3>Video editing</h3><p>Event films, AVPs, campaign videos, and social content. Shaped through thoughtful pacing, sound, color, and clear storytelling.</p><span class="service-tags">Editing · Color · Sound</span></article>
+        <article class="service"><span class="service-number">02</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m24 5 18 10v20L24 45 6 35V15L24 5Z"/><path d="m6 15 18 10 18-10M24 25v20"/></svg><h3>Graphic design</h3><p>Brand identities, campaign visuals, print layouts, and social graphics. Designed to make your message easy to recognize and understand.</p><span class="service-tags">Identity · Layout · Campaigns</span></article>
+        <article class="service"><span class="service-number">03</span><svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m24 3 5 15 16 6-16 5-5 16-6-16-15-5 15-6L24 3Z"/><path d="m39 3 1.5 4.5L45 9l-4.5 1.5L39 15l-1.5-4.5L33 9l4.5-1.5L39 3Z"/></svg><h3>AI video creation</h3><p>Creative concepts and AI-assisted video editing, brought together with a human eye for story, visual continuity, and a polished finish.</p><span class="service-tags">Concept · Generation · Finishing</span></article>
+      </div>
+      <div class="additional-services"><span>Also in my creative toolkit</span><p>Motion graphics <i>✦</i> Photography <i>✦</i> Video production</p></div>
+    </section>
+    <section id="about" class="section about-section" aria-labelledby="about-heading">
+      <div class="about-intro"><p class="eyebrow">03 / Behind the work</p><h2 id="about-heading">A thoughtful eye.<br>A hands-on approach.</h2><p>I’m Emmanuel Bolos, a video editor and graphic designer based in Cotabato City, Philippines. My work spans public-health campaigns, event storytelling, brand design, and social content.</p><p>I enjoy finding the story in the footage, making information feel clear, and bringing all the small details together.</p><div class="about-signature">Emmanuel Bolos <span aria-hidden="true">↗</span></div></div>
+      <div class="experience"><p class="eyebrow">Creative experience</p><article><time>Since July 2025</time><h3>Cotabato Regional and Medical Center</h3><p>Video Editor & Graphic Designer</p></article><article><time>2023–2024</time><h3>Department of Health — CHD SOCCSKSARGEN</h3><p>Video Editor & Graphic Designer</p></article><article><time>Since 2020</time><h3>Independent creative work</h3><p>Freelance Video Editor & Content Creator</p></article></div>
+      <div class="tools">
+      <div class="tools-heading"><p class="eyebrow">The tools behind the craft</p><button id="tools-motion-toggle" class="tools-motion-toggle" type="button" aria-label="Pause tools animation" aria-pressed="false"><svg class="pause-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg><svg class="play-icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="m6 3 11 7-11 7z"/></svg></button></div>
+      <div class="tools-marquee" aria-label="Creative software"><div class="tools-track"><ul class="tools-list"><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Pr</text></svg><span>Premiere Pro</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Ae</text></svg><span>After Effects</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Ps</text></svg><span>Photoshop</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Lr</text></svg><span>Lightroom</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 5.5c-4.5 0-6 4.1-2.4 7.9h4.8c3.6-3.8 2.1-7.9-2.4-7.9ZM6.8 21.1c2.2 3.9 6.5 3.2 8-1.8l-2.4-4.1c-5.1-1.2-7.8 2-5.6 5.9Zm18.4 0c2.2-3.9-.5-7.1-5.6-5.9l-2.4 4.1c1.5 5 5.8 5.7 8 1.8Z" fill="currentColor"/></svg><span>DaVinci Resolve</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m6 7 20 13v5H6v-5L26 7M6 7h20v5L6 25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CapCut Pro</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-style="italic" fill="currentColor">C</text></svg><span>Canva</span></li></ul><ul class="tools-list" aria-hidden="true"><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Pr</text></svg><span>Premiere Pro</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Ae</text></svg><span>After Effects</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Ps</text></svg><span>Photoshop</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="3" y="3" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="21" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="currentColor">Lr</text></svg><span>Lightroom</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M16 5.5c-4.5 0-6 4.1-2.4 7.9h4.8c3.6-3.8 2.1-7.9-2.4-7.9ZM6.8 21.1c2.2 3.9 6.5 3.2 8-1.8l-2.4-4.1c-5.1-1.2-7.8 2-5.6 5.9Zm18.4 0c2.2-3.9-.5-7.1-5.6-5.9l-2.4 4.1c1.5 5 5.8 5.7 8 1.8Z" fill="currentColor"/></svg><span>DaVinci Resolve</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="m6 7 20 13v5H6v-5L26 7M6 7h20v5L6 25" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span>CapCut Pro</span></li><li class="tool-chip"><svg class="tool-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.5"/><text x="16" y="23" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-style="italic" fill="currentColor">C</text></svg><span>Canva</span></li></ul></div></div>
+    </div>
+    </section>
+    <section id="contact" class="section contact-section" aria-labelledby="contact-heading"><p class="eyebrow">04 / Let’s make something</p><div class="contact-heading-row"><h2 id="contact-heading">Your next story<br>starts here<span>.</span></h2><span class="contact-arrow" aria-hidden="true">↗</span></div><p>Tell me what you’re working on.<br>Let’s find the right way to bring it to life.</p><a class="contact-email" href="mailto:emmanuelbolos025@gmail.com">emmanuelbolos025@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-footer"><span>Cotabato City, Philippines</span><a href="https://www.youtube.com/@ebzinvestigates" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@ebzinvestigates?lang=en" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.facebook.com/ebzinvestigates/" target="_blank" rel="noopener noreferrer">Facebook page ↗</a></div></section>
+    <footer class="page-footer"><span>Emmanuel Bolos · Creative portfolio</span><a href="#work">Back to top ↑</a></footer>
+  </main>
+  <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><p id="dialog-category" class="eyebrow"></p><button id="dialog-close" type="button" aria-label="Close project">×</button></div><div id="dialog-media" class="dialog-media"></div><div class="dialog-details"><h2 id="dialog-title"></h2><p id="dialog-description"></p><p id="dialog-meta"></p></div></dialog>
+</body>
+</html>
