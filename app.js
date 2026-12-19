@@ -370,14 +370,15 @@
   }
   const linkButton=document.querySelector('#copy-project');
   const email=document.querySelector('.contact-email').getAttribute('href').slice(7);
-  const urlFor=p=>location.origin+location.pathname+'#project='+encodeURIComponent(p.id);
+  const urlFor=p=>location.origin+location.pathname+'?portfolio=4#project='+encodeURIComponent(p.id);
   function brief(p){
     const subject=p?'Project inquiry — '+p.category:'Project inquiry';
     const reference=p?'I liked your project '+p.title+' ('+urlFor(p)+').\n\n':'';
     return 'mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Hi Emmanuel,\n\n'+reference+'Project idea: \nAudience: \nDeliverables: \nTarget date: \nBudget (optional): \n\nThank you,\n');
   }
-  document.querySelector('#brief').href=brief();
+  const inquiry=document.querySelector('#brief');if(inquiry)inquiry.href=brief();
   function copyAction(button,value){
+    if(!button)return;
     const label=button.textContent;
     let timer;
     button.onclick=async()=>{
@@ -395,7 +396,7 @@
   copyAction(linkButton,()=>currentProject&&urlFor(currentProject));
   copyAction(document.querySelector('#copy-email'),()=>email);
   function highlights(){
-    const row=document.querySelector('#picks');
+    const row=document.querySelector('#picks');if(!row)return;
     const groups=['Video Editing','Photography','Graphic Design'];
     const chosen=groups.map((category,i)=>{
       const entries=projects.filter(p=>p.category===category&&(p.poster||p.src));
@@ -431,8 +432,8 @@
   window.addEventListener('hashchange',()=>{if(catalogLoaded)linkedProject()});
   function openProject(project, trigger) {
     currentProject=project;
-    linkButton.textContent='Copy link';
-    document.querySelector('#ask').href=brief(project);
+    if(linkButton)linkButton.textContent='Copy link';
+    const ask=document.querySelector('#ask');if(ask)ask.href=brief(project);
     opener = trigger;
     stopVideo();
     activeGallery = null;
@@ -469,7 +470,7 @@
     closeButton.focus();
   }
   function cleanupModal() {
-    if(currentProject && location.hash==='#project='+encodeURIComponent(currentProject.id))history.replaceState(null,'','#work');
+    if(currentProject && location.hash==='#project='+encodeURIComponent(currentProject.id))history.replaceState(null,'',location.pathname+'#work');
     currentProject=null;
     stopVideo();
     activeGallery = null;

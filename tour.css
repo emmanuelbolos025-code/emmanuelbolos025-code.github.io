@@ -134,3 +134,9 @@ body>main{max-width:none;margin:0;padding:0;overflow:clip}
 }
 @media(prefers-reduced-motion:reduce){.pick img{transition:none}html{scroll-behavior:auto}}
 .motion-paused .pick img{transition:none}
+
+.pick figure{aspect-ratio:16/9}
+.pick:last-child figure img{object-fit:contain}
+#copy-project{margin-right:12px}
+#project-dialog #dialog-close{flex:none;width:40px;height:40px}
+@media(max-width:420px){#copy-project{margin-right:6px}#project-dialog .dialog-top{gap:10px;padding:8px 12px}}
