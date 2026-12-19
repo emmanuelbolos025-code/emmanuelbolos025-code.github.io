@@ -27,7 +27,7 @@
   let activeGallery = null;
   const matches = (p, category) => category === 'All work' || projectCategories(p).includes(category);
   const normalized = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  const searchableText = project => normalized([project.title, project.description, ...projectCategories(project), project.format].filter(Boolean).join(' '));
+  const searchableText = project => normalized([project.title, project.description, project.year, ...projectCategories(project), project.format].filter(Boolean).join(' '));
   const scopedProjects = () => manager ? manager.visibleProjects() : projects;
   const matchedProjects = () => {
     const terms = normalized(query).trim().split(/\s+/).filter(Boolean);
@@ -86,7 +86,7 @@
       const image = element('img');
       image.src = thumbnail;
       image.alt = project.alt || gallery[0]?.alt || project.title;
-      image.loading = index < 3 ? 'eager' : 'lazy';
+      image.loading = 'lazy';
       image.decoding = 'async';
       visual.append(image);
     }
@@ -166,6 +166,9 @@
       catalogLoaded = true;
       renderFilters();
       render();
+      highlights();
+      linkedProject();
+      if(['#services','#work','#contact','#selected','#cinema','#photographs','#designs'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});
     } catch (error) {
       count.textContent = 'Projects could not load.';
       const notice = element('div', 'catalog-error');
@@ -275,6 +278,14 @@
     previous.addEventListener('click', () => changeImage(currentIndex - 1));
     next.addEventListener('click', () => changeImage(currentIndex + 1));
     activeGallery = {step: direction => changeImage(currentIndex + direction)};
+    let start;
+    stage.addEventListener('touchstart',e=>{start=e.touches.length===1?e.touches[0]:null},{passive:true});
+    stage.addEventListener('touchcancel',()=>{start=null});
+    stage.addEventListener('touchend',e=>{
+      if(!start)return;
+      const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+      start=null;if(Math.abs(dx)>42&&Math.abs(dx)>1.6*Math.abs(dy))changeImage(currentIndex+(dx<0?1:-1));
+    },{passive:true});
     stage.append(image);
     controls.append(previous, position, next);
     controls.hidden = thumbnails.hidden = items.length < 2;
@@ -357,7 +368,71 @@
     select.addEventListener('change', () => loadVersion(Number(select.value)));
     loadVersion(0);
   }
+  const linkButton=document.querySelector('#copy-project');
+  const email=document.querySelector('.contact-email').getAttribute('href').slice(7);
+  const urlFor=p=>location.origin+location.pathname+'#project='+encodeURIComponent(p.id);
+  function brief(p){
+    const subject=p?'Project inquiry — '+p.category:'Project inquiry';
+    const reference=p?'I liked your project '+p.title+' ('+urlFor(p)+').\n\n':'';
+    return 'mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent('Hi Emmanuel,\n\n'+reference+'Project idea: \nAudience: \nDeliverables: \nTarget date: \nBudget (optional): \n\nThank you,\n');
+  }
+  document.querySelector('#brief').href=brief();
+  function copyAction(button,value){
+    const label=button.textContent;
+    let timer;
+    button.onclick=async()=>{
+      const text=value();
+      if(!text)return;
+      try{
+        await navigator.clipboard.writeText(text);
+        button.textContent='Copied ✓';
+        clearTimeout(timer);
+        timer=setTimeout(()=>button.textContent=label,1800);
+      }catch{window.prompt('Copy this text',text)}
+    };
+  }
+  let currentProject;
+  copyAction(linkButton,()=>currentProject&&urlFor(currentProject));
+  copyAction(document.querySelector('#copy-email'),()=>email);
+  function highlights(){
+    const row=document.querySelector('#picks');
+    const groups=['Video Editing','Photography','Graphic Design'];
+    const chosen=groups.map((category,i)=>{
+      const entries=projects.filter(p=>p.category===category&&(p.poster||p.src));
+      return entries.find(p=>[/PCS Event Highlights/i,/Community Portraits/i,/Hospital Profile/i][i].test(p.title))||entries[0];
+    }).filter(Boolean);
+    for(const p of chosen){
+      const card=element('button','pick'),frame=element('figure'),image=element('img');
+      card.type='button';
+      image.alt='';image.loading='lazy';image.decoding='async';
+      const src=p.type==='image'?p.src||p.poster:p.poster;
+      if(!src)continue;
+      image.onerror=()=>{image.onerror=null;image.src=p.poster||src};
+      image.src=src.replace('/hqdefault.jpg','/maxresdefault.jpg');
+      const info=p.type==='image'?(galleryItems(p).length>1?galleryItems(p).length+' images':'View design'):'▶ '+(durationText(p.duration)||'Watch');
+      frame.append(image,element('span','',info));
+      card.append(frame,element('small','',p.category+(p.year?'  /  '+p.year:'')),element('strong','',p.title));
+      card.onclick=()=>openProject(p,card);row.append(card);
+    }
+    for(const a of document.querySelectorAll('.discipline')){
+      a.onclick=()=>{
+        query=search.value='';selected=a.dataset.filter;visibleLimit=pageSize;render();
+        filters.scrollLeft=0;
+      };
+    }
+  }
+  function linkedProject(){
+    if(!location.hash.startsWith('#project=')||dialog.open)return;
+    const p=projects.find(p=>location.hash==='#project='+encodeURIComponent(p.id));
+    document.querySelector('#work').scrollIntoView({behavior:'instant'});
+    if(p)openProject(p,search);
+    else count.textContent='Project unavailable. Browse the public collection below.';
+  }
+  window.addEventListener('hashchange',()=>{if(catalogLoaded)linkedProject()});
   function openProject(project, trigger) {
+    currentProject=project;
+    linkButton.textContent='Copy link';
+    document.querySelector('#ask').href=brief(project);
     opener = trigger;
     stopVideo();
     activeGallery = null;
@@ -394,6 +469,8 @@
     closeButton.focus();
   }
   function cleanupModal() {
+    if(currentProject && location.hash==='#project='+encodeURIComponent(currentProject.id))history.replaceState(null,'','#work');
+    currentProject=null;
     stopVideo();
     activeGallery = null;
     const iframe = media.querySelector('iframe');
@@ -406,7 +483,7 @@
   dialog.addEventListener('close', cleanupModal);
   dialog.addEventListener('keydown', event => {
     if (!activeGallery || !['ArrowLeft', 'ArrowRight'].includes(event.key) || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.target.closest('button, input, select, textarea, a, video, [role="slider"], [contenteditable="true"]')) return;
+    if (event.target.closest('input, select, textarea, a, video, [role="slider"], [contenteditable="true"]')) return;
     event.preventDefault();
     activeGallery.step(event.key === 'ArrowRight' ? 1 : -1);
   });

@@ -65,7 +65,7 @@ window.mountTour=(projects,open)=>{
     });designs.append(deck)
   }
   nav.hidden=!tour.firstChild;if(!nav.hidden)nav.href='#'+tour.firstChild.id;
-  measure();if(location.hash && ['#work','#contact','#cinema','#photographs','#designs'].includes(location.hash))q(location.hash)?.scrollIntoView({behavior:'instant'});
+  measure();if(location.hash && ['#selected','#work','#contact','#cinema','#photographs','#designs'].includes(location.hash))q(location.hash)?.scrollIntoView({behavior:'instant'});
 };
 function update(){
   ticking=false;
