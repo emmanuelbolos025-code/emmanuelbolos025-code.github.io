@@ -34,7 +34,9 @@ window.mountTour=(projects,open)=>{
     controls.append(count,el('div','film-bar'),prev,next);
     prev.hidden=next.hidden=films.length===1;
     stage.append(frames,el('span','chapter-no','04  /  Video editing'),name,play,controls);cinema.append(stage);tour.append(cinema);
+    window.glimpse?.bind(play,()=>films[active]);
     selectFilm=index=>{
+      window.glimpse?.stop();
       active=(index+films.length)%films.length;
       [...frames.children].forEach((x,i)=>x.classList.toggle('current',i===active));
       name.textContent=films[active].title;play.setAttribute('aria-label','Watch '+films[active].title);

@@ -106,6 +106,7 @@
     kicker.append(element('span', '', project.category), element('span', '', project.year || ''));
     info.append(kicker, element('h3', '', project.title), element('p', '', project.description || ''));
     card.append(visual, info);
+    if(window.glimpse?.eligible(project))window.glimpse.bind(card,()=>project);
     card.addEventListener('click', () => openProject(project, card));
     return manager ? manager.decorateCard(project, card, featured) : card;
   }
@@ -125,6 +126,7 @@
   function render() {
     if (!catalogLoaded) return;
     const matched = matchedProjects();
+    window.glimpse?.stop();
     grid.replaceChildren(...matched.slice(0, visibleLimit).map(createCard));
     filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.category === selected)));
     updateResults(matched);
@@ -413,6 +415,7 @@
       const info=p.type==='image'?(galleryItems(p).length>1?galleryItems(p).length+' images':'View design'):'▶ '+(durationText(p.duration)||'Watch');
       frame.append(image,element('span','',info));
       card.append(frame,element('small','',p.category+(p.year?'  /  '+p.year:'')),element('strong','',p.title));
+      if(window.glimpse?.eligible(p))window.glimpse.bind(card,()=>p);
       card.onclick=()=>openProject(p,card);row.append(card);
     }
     for(const a of document.querySelectorAll('.discipline')){
@@ -431,6 +434,7 @@
   }
   window.addEventListener('hashchange',()=>{if(catalogLoaded)linkedProject()});
   function openProject(project, trigger) {
+    window.glimpse?.stop();
     currentProject=project;
     if(linkButton)linkButton.textContent='Copy link';
     const ask=document.querySelector('#ask');if(ask)ask.href=brief(project);

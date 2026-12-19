@@ -140,3 +140,13 @@ body>main{max-width:none;margin:0;padding:0;overflow:clip}
 #copy-project{margin-right:12px}
 #project-dialog #dialog-close{flex:none;width:40px;height:40px}
 @media(max-width:420px){#copy-project{margin-right:6px}#project-dialog .dialog-top{gap:10px;padding:8px 12px}}
+
+.can-preview,.can-preview img{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.can-preview img{-webkit-user-drag:none}
+.peek-tip{font-size:14px;line-height:1.5;color:var(--muted);margin:-12px 0 24px}
+.glimpse{position:fixed;z-index:1000;box-shadow:0 16px 65px #0009;background:#080b09;color:white;outline:1px solid #ffffff36;border-radius:12px 12px 0 0}
+.glimpse>div:first-child{position:relative;height:40px;padding:0 14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:600 12px/40px Arial,sans-serif}
+.glimpse.running>div:first-child:after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--lime);transform-origin:left;animation:glimpse-progress 4s linear both}
+.glimpse iframe,.glimpse>div:nth-child(2){display:block;border:0;width:100%;height:auto;aspect-ratio:16/9;min-height:200px}
+@keyframes glimpse-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(prefers-reduced-motion:reduce){.glimpse.running>div:first-child:after{animation:none}}

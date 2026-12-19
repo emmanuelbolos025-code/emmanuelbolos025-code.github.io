@@ -28,10 +28,11 @@
   <link rel="stylesheet" href="./style.css?v=20261125-manager">
   <link rel="stylesheet" href="./manage.css?v=20261125-manager">
   <link rel="stylesheet" href="./motion.css?v=20261126-visible">
-  <link rel="stylesheet" href="./tour.css?v=4">
+  <link rel="stylesheet" href="./tour.css?v=5">
   <script defer src="./motion.js?v=20261126-visible"></script>
-  <script defer src="./tour.js?v=3"></script>
-  <script defer src="./app.js?v=walk4"></script>
+  <script defer src="./glimpse.js?v=1"></script>
+  <script defer src="./tour.js?v=5"></script>
+  <script defer src="./app.js?v=walk5"></script>
 </head>
 <body>
   <div class="ambient-stage" aria-hidden="true"><div class="ambient-light ambient-light-one"></div><div class="ambient-light ambient-light-two"></div><div class="ambient-grid"></div><svg class="ambient-lines" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none"><path class="ambient-line" d="M-150 740C270 50 710 40 1750 350"/><path class="ambient-line ambient-line-secondary" d="M-150 800C360 90 770 100 1750 410"/><path class="ambient-trace" pathLength="100" d="M-150 740C270 50 710 40 1750 350"/></svg><div class="ambient-orbit ambient-orbit-one"></div><div class="ambient-orbit ambient-orbit-two"></div></div>
@@ -69,7 +70,7 @@
 </section>
 <section id="selected" aria-labelledby="picks-title">
 <div class="pick-head"><h2 id="picks-title">Selected work<span>.</span></h2><a href="#work" class="browse">View all projects ↗</a></div>
-<div id="picks"></div></section>
+<p class="peek-tip">Hover or press and hold a video for a 4-second preview.</p><div id="picks"></div></section>
 <section id="services" class="section services-section" aria-labelledby="services-heading">
       <div class="section-heading"><div><p class="eyebrow">03 / What I do</p><h2 id="services-heading">From the first idea<br>to the final frame.</h2></div><p>One creative perspective.<br>A range of ways to bring it to life.</p></div>
       <div class="services-grid">
@@ -86,7 +87,7 @@
 <div id="tour"></div>
 <section id="work" class="work-section" aria-labelledby="catalog-heading">
       
-      <div class="work-toolbar"><div><p class="eyebrow">07 / Portfolio</p><h2><span id="catalog-heading">Explore the work</span><span class="heading-dot">.</span></h2></div><p class="explore-note"><span aria-hidden="true">↙</span> Open a project to take a closer look</p></div>
+      <div class="work-toolbar"><div><p class="eyebrow">07 / Portfolio</p><h2><span id="catalog-heading">Explore the work</span><span class="heading-dot">.</span></h2></div><p class="explore-note"><span aria-hidden="true">↙</span> Hover or hold for a 4s video preview. Tap to open.</p></div>
       <form id="project-search-form" class="project-search" role="search" aria-label="Search portfolio">
         <label for="project-search">Find a project</label>
         <div class="project-search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="project-search" name="q" type="search" placeholder="Search titles, topics, or disciplines" autocomplete="off" aria-controls="project-grid" aria-describedby="project-count"><button id="clear-search" type="button" aria-label="Clear project search" hidden>Clear</button></div>
