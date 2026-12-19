@@ -22,9 +22,9 @@
   <link rel="stylesheet" href="./style.css?v=20261125-manager">
   <link rel="stylesheet" href="./manage.css?v=20261125-manager">
   <link rel="stylesheet" href="./motion.css?v=20261126-visible">
-  <link rel="stylesheet" href="./tour.css?v=1">
+  <link rel="stylesheet" href="./tour.css?v=2">
   <script defer src="./motion.js?v=20261126-visible"></script>
-  <script defer src="./tour.js?v=1"></script>
+  <script defer src="./tour.js?v=2"></script>
   <script defer src="./app.js?v=walk1"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="mast">
 <a class="monogram" href="#home" aria-label="Emmanuel Bolos, home">EB<span>.</span></a>
-<nav class="tour-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#cinema" id="tour-nav">Showcase</a><a href="#work">All work</a></nav>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="chapters">Menu <span aria-hidden="true">⌄</span></button><nav id="chapters" class="tour-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#cinema" id="tour-nav">Showcase</a><a href="#work">All work</a></nav>
 <div class="head-actions"><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3 9 9 0 1 0 20.7 13.2Z"/></svg></button><a class="talk magnet" href="#contact">Let’s talk <span>↗</span></a></div>
 <div class="readout" aria-hidden="true"></div></header>
 <main id="main">

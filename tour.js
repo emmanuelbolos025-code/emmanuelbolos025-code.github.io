@@ -8,6 +8,11 @@ const img=(src)=>{const i=el('img','');i.alt='';i.loading='lazy';i.decoding='asy
 const clamp=n=>Math.min(1,Math.max(0,n)), ease=n=>n*n*(3-2*n);
 let cinema, photos, rail, deck, selectFilm, films=[], active=-1, lastStep=-1, travel=0, ticking=false, motion=true;
 const links=[...document.querySelectorAll('.tour-nav a')];
+const menu=q('.chapters'), closeMenu=()=>menu.setAttribute('aria-expanded','false');
+menu.onclick=()=>menu.setAttribute('aria-expanded',String(menu.getAttribute('aria-expanded')!=='true'));
+document.addEventListener('click',e=>{if(!menu.contains(e.target))closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
+document.addEventListener('focusin',e=>{if(!e.target.closest('.mast'))closeMenu()});
 function section(id,no,title){
   const s=el('section','tour-chapter');s.id=id;s.setAttribute('aria-label',title);
   const head=el('div','chapter-top');head.append(el('span','',no),el('h2','',title));
@@ -22,7 +27,10 @@ window.mountTour=(projects,open)=>{
     const stage=el('div','cinema-window'),frames=el('div','frames'),name=el('h2',''),count=el('output',''),controls=el('div','frame-nav');
     const play=button('play-film magnet','Watch film',()=>open(films[active],play));play.textContent='▶';
     const prev=button('','Previous film',()=>selectFilm(active-1)),next=button('','Next film',()=>selectFilm(active+1));prev.textContent='←'; next.textContent='→';
-    films.forEach(p=>{const f=el('div','frame');f.append(img(p.poster));frames.append(f)});
+    films.forEach(p=>{const f=el('div','frame');const image=img(p.poster.replace('/hqdefault.jpg','/maxresdefault.jpg'));
+      const fallback=()=>{image.onerror=image.onload=null;image.src=p.poster};
+      image.onerror=fallback;image.onload=()=>{if(image.naturalWidth<240)fallback()};
+      f.append(image);frames.append(f)});
     controls.append(count,el('div','film-bar'),prev,next);
     prev.hidden=next.hidden=films.length===1;
     stage.append(frames,el('span','chapter-no','04  /  Video editing'),name,play,controls);cinema.append(stage);tour.append(cinema);
