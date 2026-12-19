@@ -26,3 +26,15 @@
 .eb-actions a:hover{text-decoration:underline}
 @media(max-width:850px){.contact-pair{grid-template-columns:1fr;gap:24px}.eb-card-wrap{justify-self:start;grid-row:1}.contact-copy p{margin-top:0}}
 @media(prefers-reduced-motion:reduce){.eb-card .eb-flip,.eb-card .eb-tilt{transition:none}}
+
+.eb-back:after{display:none}
+.eb-back .eb-details{top:24%;gap:1.5cqw;font-size:3.25cqw}
+.eb-details strong{font-size:5.45cqw;margin:0}
+.eb-phone{font-size:4.2cqw;font-weight:700;letter-spacing:.025em}
+.eb-scan{position:absolute;top:8%;right:4%;width:33%;text-align:center;font:700 2.85cqw/1.25 Arial,sans-serif}
+.eb-scan img{display:block;width:100%;height:auto;margin-bottom:1cqw}
+.eb-back .eb-turn{right:11%;bottom:5%;padding:1cqw 3cqw}
+.eb-direct{border-top:1px solid #ffffff25;display:flex;justify-content:space-between;font-size:clamp(12px,3.2cqw,15px);font-weight:600}
+.eb-direct a{padding:13px 0;color:var(--lime)}
+.eb-direct a:hover{text-decoration:underline}
+.eb-card-wrap:not(:has([aria-pressed=true])) .eb-direct{visibility:hidden}

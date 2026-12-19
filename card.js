@@ -10,7 +10,7 @@
     reset()
   });
   card.addEventListener('pointermove',e=>{
-    if(e.pointerType!=='mouse'||!document.documentElement.classList.contains('scrolling'))return;
+    if(card.getAttribute('aria-pressed')==='true'||e.pointerType!=='mouse'||!document.documentElement.classList.contains('scrolling'))return;
     const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     card.style.setProperty('--rx',(0.5-y)*19+'deg');
     card.style.setProperty('--ry',(x-0.5)*23+'deg');
