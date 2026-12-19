@@ -31,7 +31,12 @@ window.mountTour=(projects,open)=>{
       const fallback=()=>{image.onerror=image.onload=null;image.src=p.poster};
       image.onerror=fallback;image.onload=()=>{if(image.naturalWidth<240)fallback()};
       f.append(image);frames.append(f)});
-    controls.append(count,el('div','film-bar'),prev,next);
+    const strip=el('div','film-strip');
+    films.forEach((p,i)=>{
+      const tile=button('film-tile','Select '+p.title,()=>selectFilm(i));
+      tile.append(img(p.poster),el('span','',String(i+1).padStart(2,'0')));strip.append(tile);
+    });
+    controls.append(count,el('div','film-bar'),strip,prev,next);
     prev.hidden=next.hidden=films.length===1;
     stage.append(frames,el('span','chapter-no','04  /  Video editing'),name,play,controls);cinema.append(stage);tour.append(cinema);
     window.glimpse?.bind(play,()=>films[active]);
@@ -39,6 +44,7 @@ window.mountTour=(projects,open)=>{
       window.glimpse?.stop();
       active=(index+films.length)%films.length;
       [...frames.children].forEach((x,i)=>x.classList.toggle('current',i===active));
+      [...strip.children].forEach((tile,i)=>tile.setAttribute('aria-pressed',String(i===active)));
       name.textContent=films[active].title;play.setAttribute('aria-label','Watch '+films[active].title);
       count.textContent='0'+(active+1)+' / 0'+films.length
     };selectFilm(0)
@@ -66,6 +72,7 @@ window.mountTour=(projects,open)=>{
       b.style.setProperty('--i',j);b.style.setProperty('--abs',Math.abs(j));b.append(img(p.src||p.poster));deck.append(b)
     });designs.append(deck)
   }
+  window.scenes?.mount(projects,rail,cinema);
   nav.hidden=!tour.firstChild;if(!nav.hidden)nav.href='#'+tour.firstChild.id;
   measure();if(location.hash && ['#selected','#work','#contact','#cinema','#photographs','#designs'].includes(location.hash))q(location.hash)?.scrollIntoView({behavior:'instant'});
 };
@@ -92,6 +99,7 @@ function update(){
     const t=motion?ease(clamp((H-r.top)/(H*.25))):1;
     item.style.opacity=.14+.86*t;item.style.translate='0 '+(1-t)*52+'px'
   }
+  window.scenes?.draw(H,motion);
   const current=[...links].reverse().find(a=>!a.hidden&&q(a.hash)?.getBoundingClientRect().top<H*.45);
   for(const a of links)if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');
 }
@@ -104,6 +112,7 @@ function measure(){
     travel=Math.max(0,end.offsetLeft+end.offsetWidth+rail.firstElementChild.offsetLeft-rail.clientWidth);
     photos.style.setProperty('--travel',travel+'px');if(motion&&pin.matches)rail.scrollLeft=0;
   }
+  window.scenes?.setMotion(motion);
   request()
 }
 document.querySelectorAll('.service,.section-heading,.tools,.work-toolbar,.contact-heading-row,.contact-email').forEach(x=>x.classList.add('reveal'));
