@@ -36,7 +36,9 @@
   <script defer src="./card.js?v=8"></script>
   <script defer src="./scenes.js?v=6"></script>
   <script defer src="./tour.js?v=6"></script>
-  <script defer src="./app.js?v=walk5"></script>
+  <link rel="stylesheet" href="./feedback.css?v=9">
+  <script defer src="./feedback.js?v=9"></script>
+  <script defer src="./app.js?v=walk9"></script>
 </head>
 <body>
   <div class="ambient-stage" aria-hidden="true"><div class="ambient-light ambient-light-one"></div><div class="ambient-light ambient-light-two"></div><div class="ambient-grid"></div><svg class="ambient-lines" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none"><path class="ambient-line" d="M-150 740C270 50 710 40 1750 350"/><path class="ambient-line ambient-line-secondary" d="M-150 800C360 90 770 100 1750 410"/><path class="ambient-trace" pathLength="100" d="M-150 740C270 50 710 40 1750 350"/></svg><div class="ambient-orbit ambient-orbit-one"></div><div class="ambient-orbit ambient-orbit-two"></div></div>
@@ -55,7 +57,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="mast">
 <a class="monogram" href="#home" aria-label="Emmanuel Bolos, home">EB<span>.</span></a>
-<button type="button" class="chapters" aria-expanded="false" aria-controls="chapters">Menu <span aria-hidden="true">⌄</span></button><nav id="chapters" class="tour-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#cinema" id="tour-nav">Showcase</a><a href="#work">All work</a></nav>
+<button type="button" class="chapters" aria-expanded="false" aria-controls="chapters">Menu <span aria-hidden="true">⌄</span></button><nav id="chapters" class="tour-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#cinema" id="tour-nav">Showcase</a><a href="#work">All work</a><a href="#feedback">Feedback</a></nav>
 <div class="head-actions"><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3 9 9 0 1 0 20.7 13.2Z"/></svg></button><a class="talk magnet" href="#contact">Let’s talk <span>↗</span></a></div>
 <div class="readout" aria-hidden="true"></div></header>
 <main id="main">
@@ -66,7 +68,7 @@
 <h1 id="work-heading">Emmanuel<br>Bolos<span>.</span></h1>
 <p>Video editor <b>/</b> Graphic designer <b>/</b> AI creator</p>
 <div class="hero-links"><a class="watch magnet" href="#selected">Selected work <span>↓</span></a><a class="browse" href="#work">All projects ↗</a></div></div>
-<div class="cue"><a href="#about">↓ &nbsp; Scroll to explore</a><span class="edition">01 &nbsp; / &nbsp; 08</span></div>
+<div class="cue"><a href="#about">↓ &nbsp; Scroll to explore</a><span class="edition">01 &nbsp; / &nbsp; 09</span></div>
 <div class="story"><div class="about-intro"><p class="eyebrow">02 / About me</p><h2 id="about-heading">A thoughtful eye.<br>A hands-on approach.</h2><p>I’m Emmanuel Bolos, a video editor and graphic designer based in Cotabato City, Philippines. My work spans public-health campaigns, event storytelling, brand design, and social content.</p><p>I enjoy finding the story in the footage, making information feel clear, and bringing all the small details together.</p><div class="about-signature">Emmanuel Bolos <span aria-hidden="true">↗</span></div></div>
       <div class="experience"><p class="eyebrow">Creative experience</p><article><time>Since July 2025</time><h3>Cotabato Regional and Medical Center</h3><p>Video Editor & Graphic Designer</p></article><article><time>2023–2024</time><h3>Department of Health — CHD SOCCSKSARGEN</h3><p>Video Editor & Graphic Designer</p></article><article><time>Since 2020</time><h3>Independent creative work</h3><p>Freelance Video Editor & Content Creator</p></article></div>
       </div></div>
@@ -102,7 +104,48 @@
       <div id="empty-state" class="empty-state" hidden><span class="empty-mark" aria-hidden="true">✦</span><p class="eyebrow">Explore the portfolio</p><h3>No matching projects yet.</h3><p>Try another search or browse all the work.</p><div class="empty-actions"><button id="reset-projects" class="button" type="button">Clear search and filters</button><a class="button secondary" href="mailto:emmanuelbolos025@gmail.com">Talk about a project <span aria-hidden="true">↗</span></a></div></div>
       <div class="more-wrap"><button id="show-more" class="button secondary" type="button">Load more projects <span aria-hidden="true">↓</span></button></div>
     </section>
-<section id="contact" class="section contact-section" aria-labelledby="contact-heading"><p class="eyebrow">08 / Contact</p><div class="contact-heading-row"><h2 id="contact-heading"><span class="final-line">Let’s create</span> <span class="final-line">something</span> <span class="final-line">extraordinary<span>.</span></span></h2><svg class="signoff" aria-hidden="true" viewBox="0 0 190 118" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M83 23 Q46 15 24 43 Q13 60 66 48 Q11 65 15 83 Q21 99 109 61 M87 93 Q99 53 127 14 M95 41 C140 -3 208 11 117 53 C196 24 173 82 97 87 M34 107 Q87 89 178 88"/></svg></div><div class="contact-pair"><div class="contact-copy"><p>What do you need, who’s it for, and when do you need it?</p><div class="inquiry"><a class="watch magnet" id="brief" href="mailto:emmanuelbolos025@gmail.com">Start a project <span>↗</span></a><button class="browse" id="copy-email" type="button" aria-live="polite">Copy email</button></div><a class="contact-email" href="mailto:emmanuelbolos025@gmail.com">emmanuelbolos025@gmail.com <span aria-hidden="true">↗</span></a></div>
+<section class="feedback" id="feedback" aria-labelledby="fb-title" aria-describedby="fb-description" data-nosnippet>
+<header><div><p class="fb-note">08 / CLIENT FEEDBACK</p><h2 id="fb-title">Sample testimonials<span>.</span></h2>
+<p id="fb-description">These 30 names and quotes are fictional examples, not actual client endorsements.</p></div>
+<button type="button" hidden>Ⅱ Pause carousel</button></header>
+<div class="fb-row" tabindex="0" role="group" aria-label="Sample feedback row 1 of 3">
+<figure><blockquote>We sent him almost two hours of raw footage. Somehow, he managed to capture everything important in less than five minutes.</blockquote><figcaption><strong>Mariel D.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>What I liked most was that he understood our vision even when we struggled to explain it ourselves.</blockquote><figcaption><strong>Paolo S.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>Very easy to work with. Minimal instructions, excellent results.</blockquote><figcaption><strong>Liza G.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>Ang linis ng layout niya. Professional tingnan kahit maraming details na kailangang ilagay.</blockquote><figcaption><strong>Amina B.</strong><span>Sample · Graphic design</span></figcaption></figure>
+<figure><blockquote>Konting explanation lang, nakukuha niya agad kung anong gusto naming design.</blockquote><figcaption><strong>Janelle A.</strong><span>Sample · Graphic design</span></figcaption></figure>
+<figure><blockquote>Natural lang ang dating ng mga pictures. Hindi awkward, hindi pilit.</blockquote><figcaption><strong>Joey H.</strong><span>Sample · Photography</span></figcaption></figure>
+<figure><blockquote>Usually uncomfortable ako sa camera, pero ang gaan niyang katrabaho. Nagustuhan ko talaga yung results.</blockquote><figcaption><strong>Fatima Z.</strong><span>Sample · Photography</span></figcaption></figure>
+<figure><blockquote>He was careful with the terminology, visual presentation, and overall message of the campaign.</blockquote><figcaption><strong>Diane C.</strong><span>Sample · Health communication</span></figcaption></figure>
+<figure><blockquote>One thing I appreciate about Emmanuel is that he suggests better approaches whenever he sees an opportunity to improve the project.</blockquote><figcaption><strong>Samira D.</strong><span>Sample · Collaboration</span></figcaption></figure>
+<figure><blockquote>He takes feedback professionally and communicates clearly throughout the process.</blockquote><figcaption><strong>Ivy P.</strong><span>Sample · Collaboration</span></figcaption></figure>
+</div>
+<div class="fb-row" tabindex="0" role="group" aria-label="Sample feedback row 2 of 3">
+<figure><blockquote>Ang ganda ng pagkakagawa ng video. Hindi namin in-expect na magiging ganun ka-cinematic ang simpleng event namin.</blockquote><figcaption><strong>Jayson R.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>Honestly, ilang beses ko nang pinanood yung output. Ang ganda pa rin.</blockquote><figcaption><strong>Rhea C.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>He knows when to keep things simple and when to add something creative. That makes a huge difference.</blockquote><figcaption><strong>Noel P.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>His understanding of typography and color combinations really shows in his work.</blockquote><figcaption><strong>Cris L.</strong><span>Sample · Graphic design</span></figcaption></figure>
+<figure><blockquote>Every revision improved the design. He genuinely listens to feedback and understands what needs to change.</blockquote><figcaption><strong>Rashid E.</strong><span>Sample · Graphic design</span></figcaption></figure>
+<figure><blockquote>He captured the atmosphere of the event beautifully, especially the candid moments between participants.</blockquote><figcaption><strong>Cara J.</strong><span>Sample · Photography</span></figcaption></figure>
+<figure><blockquote>Emmanuel has a good understanding of how to communicate important health information through visuals.</blockquote><figcaption><strong>Lara T.</strong><span>Sample · Health communication</span></figcaption></figure>
+<figure><blockquote>Ang malaking advantage niya ay naiintindihan niya kung paano gawing relatable sa ordinaryong tao ang technical information.</blockquote><figcaption><strong>Nico S.</strong><span>Sample · Health communication</span></figcaption></figure>
+<figure><blockquote>Super patient kahit ang dami naming last-minute changes. Thank you for accommodating our requests.</blockquote><figcaption><strong>Mark L.</strong><span>Sample · Collaboration</span></figcaption></figure>
+<figure><blockquote>Mabilis kausap, madaling lapitan, at may sariling creative input. Malaking tulong sa project namin.</blockquote><figcaption><strong>Toni B.</strong><span>Sample · Collaboration</span></figcaption></figure>
+</div>
+<div class="fb-row" tabindex="0" role="group" aria-label="Sample feedback row 3 of 3">
+<figure><blockquote>I appreciate how Emmanuel pays attention to the little details, especially the transitions and timing of every scene.</blockquote><figcaption><strong>Katrina M.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>The final presentation was clean, emotional, and professionally executed. It was exactly what we needed for our event.</blockquote><figcaption><strong>Arvin T.</strong><span>Sample · Video production</span></figcaption></figure>
+<figure><blockquote>We had so much information to include in one poster. Emmanuel made everything readable without making it look overcrowded.</blockquote><figcaption><strong>Bianca F.</strong><span>Sample · Graphic design</span></figcaption></figure>
+<figure><blockquote>I particularly appreciate how consistent he is with branding across different materials.</blockquote><figcaption><strong>Mika V.</strong><span>Sample · Graphic design</span></figcaption></figure>
+<figure><blockquote>Some of my favorite photos were the ones I didn’t even know he was taking.</blockquote><figcaption><strong>Bea N.</strong><span>Sample · Photography</span></figcaption></figure>
+<figure><blockquote>The photos were sharp, well-composed, and beautifully color-graded.</blockquote><figcaption><strong>Rodel O.</strong><span>Sample · Photography</span></figcaption></figure>
+<figure><blockquote>The materials were informative without feeling overwhelming. Even complicated topics became easier to understand.</blockquote><figcaption><strong>Enzo M.</strong><span>Sample · Health communication</span></figcaption></figure>
+<figure><blockquote>His storytelling gave a human perspective to what would otherwise have been a presentation full of statistics.</blockquote><figcaption><strong>Aileen G.</strong><span>Sample · Health communication</span></figcaption></figure>
+<figure><blockquote>His willingness to explore new creative techniques keeps his work fresh and interesting.</blockquote><figcaption><strong>Cheska R.</strong><span>Sample · Collaboration</span></figcaption></figure>
+<figure><blockquote>There’s a certain level of care in Emmanuel’s work that you notice immediately. You can tell he genuinely enjoys what he does.</blockquote><figcaption><strong>Carlo V.</strong><span>Sample · Collaboration</span></figcaption></figure>
+</div>
+</section>
+<section id="contact" class="section contact-section" aria-labelledby="contact-heading"><p class="eyebrow">09 / Contact</p><div class="contact-heading-row"><h2 id="contact-heading"><span class="final-line">Let’s create</span> <span class="final-line">something</span> <span class="final-line">extraordinary<span>.</span></span></h2><svg class="signoff" aria-hidden="true" viewBox="0 0 190 118" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M83 23 Q46 15 24 43 Q13 60 66 48 Q11 65 15 83 Q21 99 109 61 M87 93 Q99 53 127 14 M95 41 C140 -3 208 11 117 53 C196 24 173 82 97 87 M34 107 Q87 89 178 88"/></svg></div><div class="contact-pair"><div class="contact-copy"><p>What do you need, who’s it for, and when do you need it?</p><div class="inquiry"><a class="watch magnet" id="brief" href="mailto:emmanuelbolos025@gmail.com">Start a project <span>↗</span></a><button class="browse" id="copy-email" type="button" aria-live="polite">Copy email</button></div><a class="contact-email" href="mailto:emmanuelbolos025@gmail.com">emmanuelbolos025@gmail.com <span aria-hidden="true">↗</span></a></div>
 <div class="eb-card-wrap" id="business-card">
 <button type="button" class="eb-card" aria-label="Flip business card" aria-pressed="false" aria-describedby="eb-info">
 <span class="eb-tilt"><span class="eb-flip">

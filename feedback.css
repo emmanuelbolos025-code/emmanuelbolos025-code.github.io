@@ -1,0 +1,25 @@
+.feedback{--lime:#c0fb60;--edge:clamp(20px,6vw,124px);color:#f7f8f4;background:radial-gradient(ellipse at 70% 48%,#203123,transparent 65%),#090b0a;padding:clamp(38px,5vw,86px) 0;overflow:hidden;font-family:Arial,sans-serif}
+.feedback *{box-sizing:border-box}
+.feedback header{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:0 var(--edge) 32px}
+.feedback h2{margin:0;font-size:clamp(40px,6vw,104px);letter-spacing:-.075em;line-height:1.04}
+.feedback h2 span,.feedback .fb-note{color:var(--lime)}
+.feedback .fb-note{font:600 12px/1.5 monospace;letter-spacing:.05em;margin:0 0 13px}
+.feedback button{border-radius:30px;border:1px solid #657262;background:transparent;color:white;font:600 13px Arial;padding:13px 20px;cursor:pointer}
+.feedback button:hover,.feedback button:focus-visible{color:#090b0a;background:var(--lime)}
+.fb-row{display:flex;gap:14px;padding:6px var(--edge);overflow:auto;scrollbar-width:thin;scrollbar-color:#465447 transparent;overscroll-behavior-inline:contain}
+.fb-row:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}
+.feedback figure{flex:0 0 min(410px,84vw);margin:0;border-radius:18px;border:1px solid #ffffff21;background:linear-gradient(125deg,#ffffff0e,#ffffff04);backdrop-filter:blur(10px);padding:21px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;transition:border-color .25s}
+.feedback figure:hover{border-color:#c0fb6080}
+.feedback blockquote{position:relative;margin:0;padding-left:38px;font-size:clamp(15px,1.14vw,19px);line-height:1.43;letter-spacing:-.015em}
+.feedback blockquote:before{content:'“';position:absolute;left:-5px;top:-7px;color:var(--lime);font:bold 67px/1 Georgia,serif;transform-origin:50% 30%}
+.feedback figcaption{border-top:1px solid #ffffff20;padding-top:13px;color:#bfccbd;display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:space-between;font:12px/1.4 Arial}
+.feedback figcaption strong{color:var(--lime)}
+@media(prefers-reduced-motion:no-preference){.feedback figure:is(:hover,:focus-within) blockquote:before{animation:fb-quote .52s ease-out}}
+@keyframes fb-quote{50%{transform:rotate(-15deg) scale(1.18)}}
+@media(max-width:540px){.feedback figure{padding:18px}.feedback blockquote{padding-left:31px}.feedback header{margin-bottom:18px}.fb-row{gap:10px}}
+.feedback #fb-description{margin:16px 0 0;font:16px/1.5 Arial,sans-serif;color:#e2eadf;max-width:62ch}
+.feedback button[hidden]{display:none}
+.feedback .fb-row{scroll-behavior:auto}
+.feedback .fb-row figure{min-width:0}
+@media(max-width:760px){.feedback #fb-description{font-size:14px}}
+@media(min-width:761px) and (max-width:1050px){.tour-nav{gap:14px;font-size:12px}}

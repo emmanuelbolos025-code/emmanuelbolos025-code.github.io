@@ -170,7 +170,7 @@
       render();
       highlights();
       linkedProject();
-      if(['#services','#work','#contact','#selected','#cinema','#photographs','#designs'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});
+      if(['#services','#work','#feedback','#contact','#selected','#cinema','#photographs','#designs'].includes(location.hash))document.querySelector(location.hash)?.scrollIntoView({behavior:'instant'});
     } catch (error) {
       count.textContent = 'Projects could not load.';
       const notice = element('div', 'catalog-error');
