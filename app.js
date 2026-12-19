@@ -162,6 +162,7 @@
     try {
       const data = await api('./projects.json');
       projects = data.projects;
+      try { window.mountTour?.(projects,openProject); } catch (err) { console.error('Showcase unavailable', err); }
       catalogLoaded = true;
       renderFilters();
       render();
