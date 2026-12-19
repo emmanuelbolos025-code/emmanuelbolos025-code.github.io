@@ -32,6 +32,8 @@
   <link rel="stylesheet" href="./scenes.css?v=6">
   <script defer src="./motion.js?v=20261126-visible"></script>
   <script defer src="./glimpse.js?v=1"></script>
+  <link rel="stylesheet" href="./connect.css?v=7">
+  <script defer src="./card.js?v=7"></script>
   <script defer src="./scenes.js?v=6"></script>
   <script defer src="./tour.js?v=6"></script>
   <script defer src="./app.js?v=walk5"></script>
@@ -100,7 +102,25 @@
       <div id="empty-state" class="empty-state" hidden><span class="empty-mark" aria-hidden="true">✦</span><p class="eyebrow">Explore the portfolio</p><h3>No matching projects yet.</h3><p>Try another search or browse all the work.</p><div class="empty-actions"><button id="reset-projects" class="button" type="button">Clear search and filters</button><a class="button secondary" href="mailto:emmanuelbolos025@gmail.com">Talk about a project <span aria-hidden="true">↗</span></a></div></div>
       <div class="more-wrap"><button id="show-more" class="button secondary" type="button">Load more projects <span aria-hidden="true">↓</span></button></div>
     </section>
-<section id="contact" class="section contact-section" aria-labelledby="contact-heading"><p class="eyebrow">08 / Contact</p><div class="contact-heading-row"><h2 id="contact-heading"><span class="final-line">Let’s create</span> <span class="final-line">something</span> <span class="final-line">extraordinary<span>.</span></span></h2><svg class="signoff" aria-hidden="true" viewBox="0 0 190 118" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M83 23 Q46 15 24 43 Q13 60 66 48 Q11 65 15 83 Q21 99 109 61 M87 93 Q99 53 127 14 M95 41 C140 -3 208 11 117 53 C196 24 173 82 97 87 M34 107 Q87 89 178 88"/></svg></div><p>What do you need, who’s it for, and when do you need it?</p><div class="inquiry"><a class="watch magnet" id="brief" href="mailto:emmanuelbolos025@gmail.com">Start a project <span>↗</span></a><button class="browse" id="copy-email" type="button" aria-live="polite">Copy email</button></div><a class="contact-email" href="mailto:emmanuelbolos025@gmail.com">emmanuelbolos025@gmail.com <span aria-hidden="true">↗</span></a><div class="contact-footer"><span>Cotabato City, Philippines</span><a href="https://www.youtube.com/@ebzinvestigates" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@ebzinvestigates?lang=en" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.facebook.com/ebzinvestigates/" target="_blank" rel="noopener noreferrer">Facebook page ↗</a></div></section>
+<section id="contact" class="section contact-section" aria-labelledby="contact-heading"><p class="eyebrow">08 / Contact</p><div class="contact-heading-row"><h2 id="contact-heading"><span class="final-line">Let’s create</span> <span class="final-line">something</span> <span class="final-line">extraordinary<span>.</span></span></h2><svg class="signoff" aria-hidden="true" viewBox="0 0 190 118" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" d="M83 23 Q46 15 24 43 Q13 60 66 48 Q11 65 15 83 Q21 99 109 61 M87 93 Q99 53 127 14 M95 41 C140 -3 208 11 117 53 C196 24 173 82 97 87 M34 107 Q87 89 178 88"/></svg></div><div class="contact-pair"><div class="contact-copy"><p>What do you need, who’s it for, and when do you need it?</p><div class="inquiry"><a class="watch magnet" id="brief" href="mailto:emmanuelbolos025@gmail.com">Start a project <span>↗</span></a><button class="browse" id="copy-email" type="button" aria-live="polite">Copy email</button></div><a class="contact-email" href="mailto:emmanuelbolos025@gmail.com">emmanuelbolos025@gmail.com <span aria-hidden="true">↗</span></a></div>
+<div class="eb-card-wrap" id="business-card">
+<button type="button" class="eb-card" aria-label="Flip business card" aria-pressed="false" aria-describedby="eb-info">
+<span class="eb-tilt"><span class="eb-flip">
+<span class="eb-face eb-front">
+<span class="eb-logo">EB<span>.</span></span>
+<span class="eb-rings"></span><img loading="lazy" src="./assets/profile-cutout.webp" alt="">
+<span class="eb-name">Emmanuel<br>Bolos<span>.</span></span>
+<span class="eb-role">Video editor &amp; graphic designer<br>AI creator · Photography</span>
+<span class="eb-turn">Flip ↻</span>
+</span>
+<span class="eb-face eb-back">
+<span class="eb-logo">EB<span>.</span></span>
+<span class="eb-details"><strong>Emmanuel Bolos</strong><span>emmanuelbolos025@gmail.com</span><span>emmanuelbolos025-code.github.io</span><span>Cotabato City, Philippines</span></span>
+<span class="eb-turn">Flip ↻</span>
+</span></span></span></button>
+<div class="eb-actions"><span id="eb-info">Tap the card to flip</span><a href="./Emmanuel-Bolos.vcf" download="Emmanuel-Bolos.vcf">Save contact ↓</a></div>
+</div></div>
+<div class="contact-footer"><span>Cotabato City, Philippines</span><a href="https://www.youtube.com/@ebzinvestigates" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://www.tiktok.com/@ebzinvestigates?lang=en" target="_blank" rel="noopener noreferrer">TikTok ↗</a><a href="https://www.facebook.com/ebzinvestigates/" target="_blank" rel="noopener noreferrer">Facebook page ↗</a></div></section>
 <footer class="page-footer"><span>© <span id="copyright-year"></span> Emmanuel Bolos</span><a href="#home">Back to top ↑</a></footer>
   </main>
   <dialog id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><p id="dialog-category" class="eyebrow"></p><button id="copy-project" class="browse" aria-live="polite" type="button">Copy link</button><button id="dialog-close" type="button" aria-label="Close project">×</button></div><div id="dialog-media" class="dialog-media"></div><div class="dialog-details"><h2 id="dialog-title"></h2><p id="dialog-description"></p><p id="dialog-meta"></p><a id="ask" class="watch" href="mailto:emmanuelbolos025@gmail.com">Discuss a similar project ↗</a></div></dialog>
