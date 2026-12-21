@@ -50,6 +50,15 @@
   const runtime = project => project.fullDuration ?? project.duration ?? project.variants?.[0]?.duration;
   function element(tag, className, text) {
     const el = document.createElement(tag);
+    // Limit casual saving of project media. Public pixels remain accessible.
+    if (tag === 'img' || tag === 'video') {
+      el.draggable = false;
+      el.style.webkitTouchCallout = 'none';
+      el.style.userSelect = 'none';
+      el.addEventListener('contextmenu', event => event.preventDefault());
+      el.addEventListener('dragstart', event => event.preventDefault());
+      if (tag === 'video') el.setAttribute('controlslist', 'nodownload');
+    }
     if (className) el.className = className;
     if (text !== undefined) el.textContent = text;
     return el;
@@ -324,10 +333,7 @@
     const status = element('p', 'video-status');
     status.setAttribute('role', 'status');
     status.hidden = true;
-    const videoLink = element('a', 'youtube-fallback', 'Open video ↗');
-    videoLink.target = '_blank';
-    videoLink.rel = 'noopener noreferrer';
-    wrapper.append(versionControls, video, status, videoLink);
+    wrapper.append(versionControls, video, status);
     media.append(wrapper);
     function loadVersion(index) {
       const version = versions[index];
@@ -336,12 +342,10 @@
       if (!version) {
         status.textContent = 'This video is currently unavailable.';
         status.hidden = false;
-        videoLink.hidden = true;
         return;
       }
       activeVideo = video;
       video.poster = version.poster || project.poster || '';
-      videoLink.href = version.src;
       const isHls = version.format === 'hls' || /\.m3u8(?:[?#]|$)/i.test(version.src);
       setMeta(project, versions.length > 1 ? version.title : '', version.duration ?? runtime(project));
       if (!isHls || video.canPlayType('application/vnd.apple.mpegurl')) {
@@ -351,20 +355,20 @@
         hls = player;
         player.on(window.Hls.Events.ERROR, (_event, error) => {
           if (error.fatal && hls === player) {
-            status.textContent = 'This stream could not play here. Open the video link in a player that supports HLS, such as VLC.';
+            status.textContent = 'This stream could not play here. Try a different browser.';
             status.hidden = false;
           }
         });
         player.loadSource(version.src);
         player.attachMedia(video);
       } else {
-        status.textContent = 'Streaming playback is unavailable in this browser. Try another version or open the video directly.';
+        status.textContent = 'Streaming playback is unavailable in this browser. Try a different browser.';
         status.hidden = false;
       }
     }
     video.addEventListener('error', () => {
       if (activeVideo !== video) return;
-      status.textContent = 'This stream could not play here. Open the video link in a player that supports HLS, such as VLC.';
+      status.textContent = 'This stream could not play here. Try a different browser.';
       status.hidden = false;
     });
     select.addEventListener('change', () => loadVersion(Number(select.value)));
@@ -458,11 +462,7 @@
         iframe.referrerPolicy = 'strict-origin-when-cross-origin';
         wrapper.append(iframe);
       }
-      const youtubeLink = element('a', 'youtube-fallback', 'Watch on YouTube ↗');
-      youtubeLink.href = /^[a-zA-Z0-9_-]{11}$/.test(videoId) ? `https://www.youtube.com/watch?v=${videoId}` : project.src;
-      youtubeLink.target = '_blank';
-      youtubeLink.rel = 'noopener noreferrer';
-      wrapper.append(youtubeLink);
+      if (!wrapper.childElementCount) wrapper.append(element('p', '', 'Video temporarily unavailable.'));
       media.append(wrapper);
     } else if (project.type === 'video') {
       showVideo(project);
