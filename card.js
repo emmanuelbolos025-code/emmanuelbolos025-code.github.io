@@ -1,6 +1,16 @@
 (() => {
   const card=document.querySelector('.eb-card');
   if(!card)return;
+  if('IntersectionObserver' in window){
+    const spin=new IntersectionObserver(([entry])=>{
+      if(entry.intersectionRatio<.72||!matchMedia('(max-width:760px)').matches)return;
+      spin.disconnect();
+      if(card.getAttribute('aria-pressed')==='false'&&document.documentElement.classList.contains('scrolling'))card.classList.add('spin-once')
+    },{threshold:.72});
+    spin.observe(card);
+    function finish(){spin.disconnect();card.classList.remove('spin-once')}
+    for(const event of ['click','pointerdown','animationend','animationcancel'])card.addEventListener(event,finish)
+  }
   const info=document.getElementById('eb-info');
   const reset=()=>{for(const key of ['--rx','--ry','--sx','--sy'])card.style.removeProperty(key)};
   card.addEventListener('click',()=>{
