@@ -24,7 +24,7 @@
   <meta property="og:image:alt" content="Emmanuel Bolos, video editor and graphic designer">
   <meta name="twitter:card" content="summary">
   <link rel="preload" as="image" href="./assets/profile-cutout.webp" fetchpriority="high">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23050505'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='700' text-anchor='middle' fill='%23D7FFE0'%3EEB%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%20125%20626%20626%22%3E%3Crect%20y%3D%22125%22%20width%3D%22626%22%20height%3D%22626%22%20rx%3D%22112%22%20fill%3D%22%23090b0a%22%2F%3E%3Cpath%20fill%3D%22%23c0fb60%22%20d%3D%22M99%20328%20315%20178%20527%20340%20466%20377%20326%20278%20315%20260%2099%20407ZM527%20343%20527%20422%20453%20468%20396%20430ZM99%20450%20327%20282%20387%20325%2099%20526ZM113%20552%20274%20434%20332%20476%20167%20597ZM170%20601%20225%20559%20334%20633%20492%20529%20492%20583%20314%20698ZM274%20406%20315%20377%20493%20526%20433%20566%20286%20425Z%22%2F%3E%3C%2Fsvg%3E">
   <link rel="stylesheet" href="./style.css?v=20261125-manager">
   <link rel="stylesheet" href="./manage.css?v=20261125-manager">
   <link rel="stylesheet" href="./motion.css?v=20261126-visible">
@@ -41,15 +41,43 @@
   <script defer src="./app.js?v=walk9"></script>
   <link rel="stylesheet" href="./tilt.css?v=1">
   <script defer src="./tilt.js?v=1"></script>
+  <style>
+    .eb-ribbon{display:block;height:100%;width:auto;fill:currentColor;overflow:visible;pointer-events:none}
+    .mast .monogram{display:grid;place-items:center;width:44px;height:44px;color:var(--accent)}
+    .monogram .eb-ribbon{height:40px;width:34px;overflow:hidden}
+    .intro-top .eb-ribbon{display:inline-block;height:22px;vertical-align:middle;color:var(--lime)}
+    .intro-center .eb-ribbon{height:clamp(42px,11svh,105px);margin:0 auto 2vh;color:var(--lime)}
+    .eb-logo .eb-ribbon{height:6.6cqw;color:var(--lime)}
+    .eb-back .eb-logo .eb-ribbon{color:#10190d}
+    @media(max-height:540px){.intro-center .eb-ribbon{height:30px;margin-bottom:6px}}
+    @media(prefers-reduced-motion:no-preference){
+      #portfolio-intro[open] .eb-strip,.monogram .eb-strip{transform-origin:center;animation:eb-fit .8s cubic-bezier(.16,1,.3,1) var(--lag) backwards}
+      #portfolio-intro[open] .eb-ribbon,.monogram .eb-ribbon{animation:eb-turn-in 1.75s cubic-bezier(.17,.85,.25,1) backwards}
+      #portfolio-intro[open] .eb-beam,.monogram .eb-beam{animation:eb-shine .85s ease-in-out 1.62s}
+      .monogram:is(:hover,:focus-visible) .eb-beam{animation:eb-glint .76s ease-in-out}
+      .motion-paused .eb-ribbon,.motion-paused .eb-ribbon *{animation:none!important}
+    }
+    @keyframes eb-fit{0%{opacity:0;transform:translate(var(--x),var(--y)) rotate(-10deg)}70%{opacity:1}100%{opacity:1;transform:none}}
+    @keyframes eb-turn-in{from{transform:perspective(550px) rotateY(-52deg) rotateZ(9deg) scale(1.14)}to{transform:none}}
+    @keyframes eb-shine{0%{transform:translateX(0);opacity:0}45%{opacity:.82}100%{transform:translateX(820px);opacity:0}}
+    @keyframes eb-glint{0%{transform:translateX(0);opacity:0}45%{opacity:.82}100%{transform:translateX(820px);opacity:0}}
+  </style>
 </head>
 <body>
   <div class="ambient-stage" aria-hidden="true"><div class="ambient-light ambient-light-one"></div><div class="ambient-light ambient-light-two"></div><div class="ambient-grid"></div><svg class="ambient-lines" viewBox="0 0 1600 1000" preserveAspectRatio="none" fill="none"><path class="ambient-line" d="M-150 740C270 50 710 40 1750 350"/><path class="ambient-line ambient-line-secondary" d="M-150 800C360 90 770 100 1750 410"/><path class="ambient-trace" pathLength="100" d="M-150 740C270 50 710 40 1750 350"/></svg><div class="ambient-orbit ambient-orbit-one"></div><div class="ambient-orbit ambient-orbit-two"></div></div>
   <dialog id="portfolio-intro" aria-labelledby="intro-name" aria-describedby="intro-description">
     <div class="intro-atmosphere" aria-hidden="true"></div>
     <div class="intro-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="intro-top"><span><b>EB</b> / Creative portfolio</span><span class="intro-top-note">An independent perspective</span></div>
+    <div class="intro-top"><span><b><svg class="eb-ribbon" viewBox="90 170 446 536" aria-hidden="true" focusable="false"><path d="M99 328 315 178 527 340 466 377 326 278 315 260 99 407ZM527 343 527 422 453 468 396 430ZM99 450 327 282 387 325 99 526ZM113 552 274 434 332 476 167 597ZM170 601 225 559 334 633 492 529 492 583 314 698ZM274 406 315 377 493 526 433 566 286 425Z"/></svg></b> / Creative portfolio</span><span class="intro-top-note">An independent perspective</span></div>
     <div class="intro-center">
-      <svg class="intro-monogram" viewBox="0 0 180 110" fill="none" aria-hidden="true"><path pathLength="1" d="M77 15H18V95H77M18 55H65"/><path pathLength="1" d="M103 95V15H136C168 15 168 55 136 55H103M136 55C173 55 173 95 136 95H103"/></svg>
+      <svg class="eb-ribbon" viewBox="90 170 446 536" aria-hidden="true" focusable="false"><defs><clipPath id="eb-cut-intro"><path d="M99 328 315 178 527 340 466 377 326 278 315 260 99 407ZM527 343 527 422 453 468 396 430ZM99 450 327 282 387 325 99 526ZM113 552 274 434 332 476 167 597ZM170 601 225 559 334 633 492 529 492 583 314 698ZM274 406 315 377 493 526 433 566 286 425Z"/></clipPath></defs>
+<path class="eb-strip" style="--x:-365px;--y:255px;--lag:0ms" d="M99 328 315 178 527 340 466 377 326 278 315 260 99 407Z"/>
+<path class="eb-strip" style="--x:318px;--y:-203px;--lag:510ms" d="M527 343 527 422 453 468 396 430Z"/>
+<path class="eb-strip" style="--x:-414px;--y:284px;--lag:216ms" d="M99 450 327 282 387 325 99 526Z"/>
+<path class="eb-strip" style="--x:-380px;--y:259px;--lag:396ms" d="M113 552 274 434 332 476 167 597Z"/>
+<path class="eb-strip" style="--x:310px;--y:215px;--lag:606ms" d="M170 601 225 559 334 633 492 529 492 583 314 698Z"/>
+<path class="eb-strip" style="--x:365px;--y:278px;--lag:822ms" d="M274 406 315 377 493 526 433 566 286 425Z"/>
+<g clip-path="url(#eb-cut-intro)"><path class="eb-beam" fill="white" opacity="0" d="M-210 100h68l190 640h-68Z"/></g></svg>
       <p class="intro-overline">The art of making it matter</p>
       <h2 id="intro-name"><span class="intro-name-line"><span>Emmanuel</span></span><span class="intro-name-line intro-name-last"><span>Bolos<span class="intro-name-dot">.</span></span></span></h2>
       <p id="intro-description" class="intro-disciplines"><span>Video editor</span><i aria-hidden="true">/</i><span>Graphic designer</span><i aria-hidden="true">/</i><span>AI creator</span></p>
@@ -58,7 +86,14 @@
   </dialog>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="mast">
-<a class="monogram" href="#home" aria-label="Emmanuel Bolos, home">EB<span>.</span></a>
+<a class="monogram" href="#home" aria-label="Emmanuel Bolos, home"><svg class="eb-ribbon" viewBox="90 170 446 536" aria-hidden="true" focusable="false"><defs><clipPath id="eb-cut-home"><path d="M99 328 315 178 527 340 466 377 326 278 315 260 99 407ZM527 343 527 422 453 468 396 430ZM99 450 327 282 387 325 99 526ZM113 552 274 434 332 476 167 597ZM170 601 225 559 334 633 492 529 492 583 314 698ZM274 406 315 377 493 526 433 566 286 425Z"/></clipPath></defs>
+<path class="eb-strip" style="--x:-365px;--y:255px;--lag:0ms" d="M99 328 315 178 527 340 466 377 326 278 315 260 99 407Z"/>
+<path class="eb-strip" style="--x:318px;--y:-203px;--lag:510ms" d="M527 343 527 422 453 468 396 430Z"/>
+<path class="eb-strip" style="--x:-414px;--y:284px;--lag:216ms" d="M99 450 327 282 387 325 99 526Z"/>
+<path class="eb-strip" style="--x:-380px;--y:259px;--lag:396ms" d="M113 552 274 434 332 476 167 597Z"/>
+<path class="eb-strip" style="--x:310px;--y:215px;--lag:606ms" d="M170 601 225 559 334 633 492 529 492 583 314 698Z"/>
+<path class="eb-strip" style="--x:365px;--y:278px;--lag:822ms" d="M274 406 315 377 493 526 433 566 286 425Z"/>
+<g clip-path="url(#eb-cut-home)"><path class="eb-beam" fill="white" opacity="0" d="M-210 100h68l190 640h-68Z"/></g></svg></a>
 <button type="button" class="chapters" aria-expanded="false" aria-controls="chapters">Menu <span aria-hidden="true">⌄</span></button><nav id="chapters" class="tour-nav" aria-label="Main navigation"><a href="#about">About</a><a href="#services">Services</a><a href="#cinema" id="tour-nav">Showcase</a><a href="#work">All work</a><a href="#feedback">Testimonials</a></nav>
 <div class="head-actions"><button id="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.7 13.2A9 9 0 0 1 10.8 3.3 9 9 0 1 0 20.7 13.2Z"/></svg></button><a class="talk magnet" href="#contact">Let’s talk <span>↗</span></a></div>
 <div class="readout" aria-hidden="true"></div></header>
@@ -151,14 +186,14 @@
 <button type="button" class="eb-card" aria-label="Flip business card" aria-pressed="false" aria-describedby="eb-info">
 <span class="eb-tilt"><span class="eb-flip">
 <span class="eb-face eb-front">
-<span class="eb-logo">EB<span>.</span></span>
+<span class="eb-logo"><svg class="eb-ribbon" viewBox="90 170 446 536" aria-hidden="true" focusable="false"><path d="M99 328 315 178 527 340 466 377 326 278 315 260 99 407ZM527 343 527 422 453 468 396 430ZM99 450 327 282 387 325 99 526ZM113 552 274 434 332 476 167 597ZM170 601 225 559 334 633 492 529 492 583 314 698ZM274 406 315 377 493 526 433 566 286 425Z"/></svg></span>
 <span class="eb-rings"></span><img loading="lazy" src="./assets/profile-cutout.webp" alt="">
 <span class="eb-name">Emmanuel<br>Bolos<span>.</span></span>
 <span class="eb-role">Video editor &amp; graphic designer<br>AI creator · Photography</span>
 <span class="eb-turn">Flip ↻</span>
 </span>
 <span class="eb-face eb-back">
-<span class="eb-logo">EB<span>.</span></span>
+<span class="eb-logo"><svg class="eb-ribbon" viewBox="90 170 446 536" aria-hidden="true" focusable="false"><path d="M99 328 315 178 527 340 466 377 326 278 315 260 99 407ZM527 343 527 422 453 468 396 430ZM99 450 327 282 387 325 99 526ZM113 552 274 434 332 476 167 597ZM170 601 225 559 334 633 492 529 492 583 314 698ZM274 406 315 377 493 526 433 566 286 425Z"/></svg></span>
 <span class="eb-details"><strong>Emmanuel Bolos</strong><span class="eb-phone">09627466005</span><span>emmanuelbolos025@gmail.com</span><span>emmanuelbolos025-code.github.io</span><span>Cotabato City, Philippines</span></span>
 <span class="eb-scan"><img src="./portfolio-qr.svg" alt="QR code for Emmanuel Bolos’s portfolio" width="444" height="444"><span>Scan portfolio</span></span>
 <span class="eb-turn">Flip ↻</span>
