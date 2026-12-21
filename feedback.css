@@ -44,4 +44,6 @@
 }
 
 .feedback header{margin-bottom:14px}
-#fb-disclosure{margin:0 var(--edge) 20px;font:500 15px/1.45 Arial,sans-serif;color:#dcf7c4}
+.feedback figcaption{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px}
+.feedback figcaption strong{font-size:15px}
+.feedback figcaption span{font-style:italic}
