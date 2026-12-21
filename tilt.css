@@ -1,0 +1,22 @@
+.tilt-switch,.tilt-note[hidden]{display:none}
+.tilt-note{position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;translate:-50% 0;z-index:200;color:#151c0f;background:#d4ff95;border-radius:18px;padding:13px 18px;font:600 14px/1.4 Arial,sans-serif;text-align:center;pointer-events:none;width:max-content;max-width:88vw;box-shadow:0 6px 20px #0004}
+@media(max-width:760px),(pointer:coarse){
+button.tilt-switch,.feedback button.tilt-switch{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 13px;background:var(--bg);border:1px solid var(--accent);border-radius:32px;color:var(--accent);font:600 12px/1.3 Arial,sans-serif;letter-spacing:0;text-transform:none;cursor:pointer}
+button.tilt-switch:before{content:'';width:8px;height:13px;border:1.5px solid currentColor;border-radius:2px;transform:rotate(18deg)}
+button.tilt-switch[aria-pressed=true],.feedback button.tilt-switch[aria-pressed=true]{background:var(--lime);color:#090b0a}
+.feedback button.tilt-switch{display:flex;margin:20px auto 0;background:#111712;color:#c0fb60;border-color:#c0fb60}
+.tour-nav button.tilt-switch{margin:8px 0}
+.eb-card-wrap>.tilt-switch{display:flex;margin:0 auto}
+.cue{gap:6px;align-items:center}
+.cue .tilt-switch{white-space:nowrap}
+}
+@media(min-width:761px){.tour-nav button.tilt-switch{display:none}}
+@media(max-width:370px){.cue a{font-size:8px;letter-spacing:.04em}.cue .tilt-switch{font-size:11px;padding-inline:9px}}
+@media(prefers-reduced-motion:no-preference){
+html[data-tilt] .portrait-set{--px:var(--hand-x,0)!important;--py:var(--hand-y,0)!important}
+html[data-tilt] .portrait-set img{transition:none;transform:translate3d(calc(var(--px)*18px),calc(var(--py)*11px),0) rotateY(calc(var(--px)*11deg)) rotateX(calc(var(--py)*-8deg))}
+html[data-tilt] .fb-deck{transform:perspective(820px) rotateY(calc(var(--hand-x,0)*15deg)) rotateX(calc(var(--hand-y,0)*-11deg)) translateX(calc(var(--hand-x,0)*8px))}
+html[data-tilt] .eb-card[aria-pressed=false] .eb-tilt{animation:none;transition:none;transform:rotateX(calc(var(--hand-y,0)*-16deg)) rotateY(calc(var(--hand-x,0)*21deg));--sx:calc(50% + var(--hand-x,0)*47%);--sy:calc(50% + var(--hand-y,0)*42%)}
+html[data-tilt] .pick figure,html[data-tilt] .plate,html[data-tilt] .poster-deck{transform:perspective(960px) rotateY(calc(var(--hand-x,0)*10deg)) rotateX(calc(var(--hand-y,0)*-8deg))}
+html[data-tilt] .frame img{translate:calc(var(--hand-x,0)*3%) calc(var(--hand-y,0)*3%)}
+}
